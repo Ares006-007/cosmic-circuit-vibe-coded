@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cosmic Circuits — Bengaluru, April 14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ─── TOKENS ─────────────────────────────────── */
+  :root {
+    --bg:        #f5f4f1;
+    --surface:   #edecea;
+    --rule:      #d4d2cc;
+    --muted:     #9a9690;
+    --body:      #2e2c28;
+    --head:      #161512;
+    --accent:    #b85c38;
+    --accent-lt: #f0ddd5;
+
+    --f-serif: 'Libre Baskerville', Georgia, serif;
+    --f-sans:  'Instrument Sans', system-ui, sans-serif;
+    --f-mono:  'DM Mono', 'Courier New', monospace;
+
+    --max: 1120px;
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+    --section-gap: clamp(5rem, 12vw, 9rem);
+
+    --ease-out: cubic-bezier(.16,1,.3,1);
+    --ease-in:  cubic-bezier(.7,0,.84,0);
+  }
+
+  [data-theme="dark"] {
+    --bg:        #141311;
+    --surface:   #1e1c19;
+    --rule:      #2e2b27;
+    --muted:     #6e6b65;
+    --body:      #c8c4bc;
+    --head:      #f0ece4;
+    --accent:    #d4703f;
+    --accent-lt: #2a1a10;
+  }
+
+  /* ─── RESET ──────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--f-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background .25s, color .25s;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; }
+  ul { list-style: none; }
+
+  /* ─── LAYOUT HELPERS ─────────────────────────── */
+  .container {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 0;
+  }
+
+  /* ─── REVEAL ANIMATIONS ──────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ─── TYPOGRAPHY ─────────────────────────────── */
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    font-weight: 400;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow--accent { color: var(--accent); }
+
+  h1, h2, h3 {
+    color: var(--head);
+    font-family: var(--f-serif);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  .display {
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    letter-spacing: -.02em;
+  }
+
+  .lead {
+    font-size: clamp(.95rem, 1.5vw, 1.125rem);
+    line-height: 1.75;
+    color: var(--body);
+    max-width: 52ch;
+  }
+
+  /* ─── NAV ────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, background .25s;
+  }
+  nav.scrolled { border-color: var(--rule); }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: var(--f-mono);
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--head);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-family: var(--f-mono);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--head); }
+
+  .theme-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: color .2s, border-color .2s, background .25s;
+  }
+  .theme-btn:hover { color: var(--head); border-color: var(--head); }
+  .theme-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+  .nav-register {
+    font-family: var(--f-mono);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: var(--head);
+    color: var(--bg);
+    padding: .45rem 1rem;
+    border-radius: 2px;
+    transition: opacity .2s;
+  }
+  .nav-register:hover { opacity: .8; }
+
+  /* ─── HERO ───────────────────────────────────── */
+  #hero {
+    padding-top: clamp(7rem, 16vw, 11rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 5rem;
+  }
+
+  @media (max-width: 720px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  }
+
+  .hero-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pill {
+    font-family: var(--f-mono);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: var(--accent-lt);
+    color: var(--accent);
+    padding: .25rem .65rem;
+    border-radius: 2px;
+  }
+
+  .hero-sub {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    margin-top: 1.25rem;
+    letter-spacing: .01em;
+  }
+
+  .hero-right {
+    padding-bottom: .25rem;
+  }
+
+  .hero-tagline-large {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-family: var(--f-serif);
+    font-style: italic;
+    color: var(--head);
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+
+  @media (max-width: 640px) {
+    .hero-facts { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .fact-cell {
+    padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .fact-label {
+    font-family: var(--f-mono);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .4rem;
+  }
+
+  .fact-value {
+    font-size: 1rem;
+    font-family: var(--f-sans);
+    font-weight: 600;
+    color: var(--head);
+    letter-spacing: -.01em;
+  }
+
+  /* ─── ABOUT ──────────────────────────────────── */
+  #about { padding-block: var(--section-gap); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  @media (max-width: 720px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  .about-label {
+    font-family: var(--f-mono);
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 2rem;
+  }
+  .about-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .about-body p + p { margin-top: 1.25rem; }
+
+  /* ─── EVENT DETAILS ──────────────────────────── */
+  #details { padding-block: var(--section-gap); }
+
+  .details-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 720px) {
+    .details-header { grid-template-columns: 1fr; }
+  }
+
+  .details-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  @media (max-width: 720px) {
+    .details-cards { grid-template-columns: 1fr; }
+  }
+
+  .detail-card {
+    background: var(--bg);
+    padding: 2rem 1.75rem;
+    transition: background .2s;
+  }
+  .detail-card:hover { background: var(--surface); }
+
+  .detail-card-num {
+    font-family: var(--f-mono);
+    font-size: .65rem;
+    letter-spacing: .12em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-card h3 {
+    font-size: 1.1rem;
+    font-family: var(--f-sans);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    margin-bottom: .5rem;
+  }
+
+  .detail-card p {
+    font-size: .9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── SCHEDULE ───────────────────────────────── */
+  #schedule { padding-block: var(--section-gap); }
+
+  .schedule-header { margin-bottom: 3rem; }
+
+  .schedule-table { width: 100%; border-collapse: collapse; }
+
+  .schedule-table thead tr {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .schedule-table th {
+    font-family: var(--f-mono);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: .75rem 0;
+    padding-right: 2rem;
+  }
+
+  .schedule-table tbody tr {
+    border-bottom: 1px solid var(--rule);
+    transition: background .15s;
+  }
+  .schedule-table tbody tr:hover { background: var(--surface); }
+
+  .schedule-table td {
+    padding: 1.25rem 0;
+    padding-right: 2rem;
+    vertical-align: top;
+  }
+
+  .sched-time {
+    font-family: var(--f-mono);
+    font-size: .8rem;
+    color: var(--muted);
+    white-space: nowrap;
+    width: 100px;
+  }
+
+  .sched-title {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--head);
+    font-family: var(--f-sans);
+    letter-spacing: -.01em;
+  }
+
+  .sched-desc {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-top: .2rem;
+  }
+
+  .sched-tag {
+    font-family: var(--f-mono);
+    font-size: .62rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: var(--surface);
+    color: var(--muted);
+    padding: .2rem .55rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    display: inline-block;
+    margin-top: .25rem;
+  }
+  .sched-tag--accent {
+    background: var(--accent-lt);
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .sched-tag-col { display: none; }
+    .sched-time { width: 70px; font-size: .72rem; }
+  }
+
+  /* ─── ORGANIZERS ─────────────────────────────── */
+  #organizers { padding-block: var(--section-gap); }
+
+  .org-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .org-card {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+  }
+
+  .org-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--f-serif);
+    font-size: 1.1rem;
+    color: var(--head);
+    margin-bottom: 1rem;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .org-name {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--head);
+    letter-spacing: -.01em;
+  }
+
+  .org-role {
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-top: .25rem;
+  }
+
+  .org-bio {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-top: .75rem;
+    line-height: 1.6;
+  }
+
+  /* ─── FAQ ────────────────────────────────────── */
+  #faq { padding-block: var(--section-gap); }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  @media (max-width: 720px) {
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+
+  .faq-list { }
+
+  .faq-item {
+    border-top: 1px solid var(--rule);
+  }
+
+  .faq-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--head);
+    text-align: left;
+    letter-spacing: -.01em;
+    transition: color .2s;
+  }
+  .faq-q:hover { color: var(--accent); }
+
+  .faq-q .icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform .3s var(--ease-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .faq-q .icon svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+  .faq-item.open .faq-q .icon { transform: rotate(45deg); }
+  .faq-item.open .faq-q { color: var(--accent); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s var(--ease-out), opacity .3s;
+    opacity: 0;
+  }
+  .faq-item.open .faq-a { opacity: 1; }
+
+  .faq-a-inner {
+    padding-bottom: 1.25rem;
+    font-size: .9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── CTA ────────────────────────────────────── */
+  #register { padding-block: var(--section-gap); }
+
+  .cta-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
+    padding: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--head);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 720px) {
+    .cta-block { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .cta-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--bg);
+    font-family: var(--f-serif);
+    letter-spacing: -.025em;
+    line-height: 1.1;
+  }
+
+  .cta-sub {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: .75rem;
+    filter: invert(0);
+  }
+  [data-theme="light"] .cta-sub { color: #8a8680; }
+  [data-theme="dark"] .cta-sub { color: #5a5750; }
+
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .cta-note {
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    letter-spacing: .06em;
+    color: var(--muted);
+  }
+  [data-theme="light"] .cta-note { color: #7a7570; }
+  [data-theme="dark"] .cta-note { color: #4a4540; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--f-mono);
+    font-size: .78rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .85rem 1.75rem;
+    border-radius: 2px;
+    transition: opacity .2s, transform .2s var(--ease-out);
+  }
+  .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+  .btn-primary svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  /* ─── FOOTER ─────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-block: 2.5rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-left {
+    font-family: var(--f-mono);
+    font-size: .7rem;
+    color: var(--muted);
+    letter-spacing: .04em;
+    line-height: 1.7;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-family: var(--f-mono);
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--head); }
+
+  /* ─── SECTION LABEL ──────────────────────────── */
+  .section-label {
+    font-family: var(--f-mono);
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1.75rem;
+  }
+  .section-label .num {
+    color: var(--accent);
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ─── MOBILE NAV ─────────────────────────────── */
+  .nav-links-desktop {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .nav-links-desktop { display: none; }
+  }
+
+  /* ─── ACCENT LINE ─────────────────────────────── */
+  .accent-rule {
+    width: 32px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────── -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">Cosmic Circuits</a>
+
+    <div class="nav-links-desktop">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a href="#register" class="nav-register">Register →</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:.75rem;" class="nav-mobile-right">
+      <button class="theme-btn" id="themeBtnMobile" aria-label="Toggle theme" style="display:none;">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a href="#register" class="nav-register" style="display:none;" id="navRegisterMobile">Register</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow-row reveal">
+          <span class="eyebrow">Hack Club Blueprint</span>
+          <span class="pill">Build Guilds 2026</span>
+        </div>
+        <h1 class="display reveal reveal-delay-1">Cosmic<br>Circuits</h1>
+        <p class="hero-sub reveal reveal-delay-2">Solder. Build. Launch.</p>
+      </div>
+      <div class="hero-right reveal reveal-delay-2">
+        <p class="hero-tagline-large">Bengaluru's one-day<br>hardware mission.</p>
+        <p class="lead" style="margin-top:1.25rem; font-size:.95rem;">The world's largest hardware meetup week lands in Bengaluru. A free, beginner-friendly event for teens aged 13–18 to prototype, solder, and ship real hardware.</p>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-3">
+      <div class="hero-facts">
+        <div class="fact-cell">
+          <div class="fact-label">Date</div>
+          <div class="fact-value">April 14, 2026</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-label">Location</div>
+          <div class="fact-value">Bengaluru, India</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-label">Entry</div>
+          <div class="fact-value" style="color:var(--accent)">Free</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-label">Ages</div>
+          <div class="fact-value">13 – 18</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── ABOUT ──────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="num">01</span> About
+    </div>
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title reveal">What is<br>Cosmic Circuits?</h2>
+        <div class="accent-rule reveal reveal-delay-1"></div>
+      </div>
+      <div class="about-body">
+        <p class="lead reveal reveal-delay-1">Cosmic Circuits is a one-day, in-person hardware meetup happening in Bengaluru as part of <em>Hack Club Blueprint</em> — a global week of free hardware events for teenagers, organized by Hack Club's Build Guilds programme.</p>
+        <p class="lead reveal reveal-delay-2" style="font-size:.9rem; margin-top:1.25rem;">You don't need experience. You need curiosity. Come learn to solder, prototype circuits, and build something that blinks, beeps, or moves. All components and tools are provided. All you bring is yourself.</p>
+        <p class="lead reveal reveal-delay-3" style="font-size:.9rem; margin-top:1rem;">This isn't a competition. There are no judges, no winners, no stakes — just a room full of young builders getting their hands on hardware for the first time, or for the hundredth time, together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── DETAILS ────────────────────────────────────── -->
+<section id="details">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="num">02</span> Event Details
+    </div>
+    <div class="details-header">
+      <h2 class="section-title reveal">Everything<br>you need to know.</h2>
+      <p class="lead reveal reveal-delay-1" style="font-size:.9rem;">One full day. Tools, components, food, and mentors all taken care of. Just show up ready to build.</p>
+    </div>
+    <div class="details-cards">
+      <div class="detail-card reveal">
+        <div class="detail-card-num">001</div>
+        <h3>Free to Attend</h3>
+        <p>Entry is completely free. All soldering equipment, electronic components, and workshop materials are provided at no cost. No registration fees, no catches.</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-1">
+        <div class="detail-card-num">002</div>
+        <h3>Beginner Friendly</h3>
+        <p>Never held a soldering iron? Perfect. Mentors will walk you through every step. Experienced builders are equally welcome — there's depth for everyone.</p>
+      </div>
+      <div class="detail-card reveal reveal-delay-2">
+        <div class="detail-card-num">003</div>
+        <h3>Venue TBA</h3>
+        <p>The exact venue will be shared with all registered attendees closer to the date. Expect a central Bengaluru location, easy to reach by metro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── SCHEDULE ───────────────────────────────────── -->
+<section id="schedule">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="num">03</span> Schedule
+    </div>
+    <div class="schedule-header">
+      <h2 class="section-title reveal">April 14 —<br>The full day.</h2>
+    </div>
+    <table class="schedule-table reveal reveal-delay-1">
+      <thead>
+        <tr>
+          <th style="width:100px">Time</th>
+          <th>Session</th>
+          <th class="sched-tag-col" style="width:130px">Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sched-time">9:00 AM</td>
+          <td>
+            <div class="sched-title">Doors Open & Check-In</div>
+            <div class="sched-desc">Settle in, meet the team, grab a kit</div>
+          </td>
+          <td class="sched-tag-col"><span class="sched-tag">Arrival</span></td>
+        </tr>
+        <tr>
+          <td class="sched-time">9:30 AM</td>
+          <td>
+            <div class="sched-title">Opening & Mission Brief</div>
+            <div class="sched-desc">What we're doing, why hardware matters, and how today works</div>
+          </td>
+          <td class="sched-tag-col"><span class="sched-tag sched-tag--accent">Kickoff</span></td>
+        </tr>
+        <tr>
+          <td class="sched-time">10:00 AM</td>
+          <td>
+            <div class="sched-title">Soldering Workshop</div>
+            <div class="sched-desc">Hands-on intro to soldering — build a badge circuit with guidance from mentors</div>
+          </td>
+          <td class="sched-tag-col"><span class="sched-tag sched-tag--accent">Build</span></td>
+        </tr>
+        <tr>
+          <td class="sched-time">12:00 PM</td>
+          <td>
+            <div class="sched-title">Lunch & Open Build Time</div>
+            <div class="sched-desc">Eat, explore, continue building, or start something new</div>
+          </td>
+          <td class="sched-tag-col"><span class="sched-tag">Break</span></td>
+        </tr>
+        <tr>
+          <td class="sched-time">1:30 PM</td>
+          <td>
+            <div class="sched-title">Free Build & Mentor Sessions</div>
+            <div class="sched-desc">Work on your own project, explore the components library, grab a mentor</div>
+          </td>
+          <td class="sched-tag-col"><span class="sched-tag sched-tag--accent">Build</span></td>
+        </tr>
+        <tr>
+          <td class="sched-time">3:30 PM</td>
+          <td>
+            <div class="sched-title">Show & Tell</div>
+            <div class="sched-desc">Share what you made — no pressure, all welcome, just vibe</div>
+          </td>
+          <td class="sched-tag-col"><span class="sched-tag">Showcase</span></td>
+        </tr>
+        <tr>
+          <td class="sched-time">4:30 PM</td>
+          <td>
+            <div class="sched-title">Closing & Next Steps</div>
+            <div class="sched-desc">Hack Club resources, community links, and how to keep building</div>
+          </td>
+          <td class="sched-tag-col"><span class="sched-tag">Closing</span></td>
+        </tr>
+        <tr>
+          <td class="sched-time">5:00 PM</td>
+          <td>
+            <div class="sched-title">Doors Close</div>
+            <div class="sched-desc">Safe travels — see you at the next one</div>
+          </td>
+          <td class="sched-tag-col"><span class="sched-tag">End</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:1.25rem;font-family:var(--f-mono);" class="reveal reveal-delay-2">* Schedule subject to minor changes. All registered attendees will receive final details closer to the date.</p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── ORGANIZERS ─────────────────────────────────── -->
+<section id="organizers">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="num">04</span> Organizers
+    </div>
+    <h2 class="section-title reveal">The team<br>behind the event.</h2>
+    <div class="org-grid">
+      <div class="org-card reveal reveal-delay-1">
+        <div class="org-avatar">A</div>
+        <div class="org-name">Aarav Sharma</div>
+        <div class="org-role">Lead Organizer</div>
+        <p class="org-bio">Hack Club leader and electronics hobbyist. Has been running hardware workshops in Bengaluru for two years.</p>
+      </div>
+      <div class="org-card reveal reveal-delay-2">
+        <div class="org-avatar">P</div>
+        <div class="org-name">Priya Nair</div>
+        <div class="org-role">Logistics & Outreach</div>
+        <p class="org-bio">CS student and community builder. Passionate about making tech spaces more welcoming for teens from all backgrounds.</p>
+      </div>
+      <div class="org-card reveal reveal-delay-3">
+        <div class="org-avatar">R</div>
+        <div class="org-name">Rohan Mehta</div>
+        <div class="org-role">Hardware Lead</div>
+        <p class="org-bio">Embedded systems tinkerer and mentor. Curates the components library and designs the hands-on workshop curriculum.</p>
+      </div>
+      <div class="org-card reveal reveal-delay-4">
+        <div class="org-avatar">H</div>
+        <div class="org-name">Hack Club</div>
+        <div class="org-role">Supporting Organisation</div>
+        <p class="org-bio">A nonprofit supporting teen hackers worldwide. Blueprint is their global hardware meetup initiative, running in cities across six continents.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── FAQ ────────────────────────────────────────── -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div>
+        <div class="section-label reveal">
+          <span class="num">05</span> FAQ
+        </div>
+        <h2 class="section-title reveal">Common<br>questions.</h2>
+        <p class="reveal reveal-delay-1" style="font-size:.85rem;color:var(--muted);margin-top:1rem;line-height:1.7;">Can't find your answer? Email us at <span style="color:var(--accent)">hello@cosmiccircuits.in</span></p>
+      </div>
+      <div class="faq-list reveal reveal-delay-1">
+        <div class="faq-item">
+          <button class="faq-q">
+            Do I need prior experience with electronics?
+            <span class="icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Not at all. This event is designed for complete beginners. Mentors will guide you through everything from the basics of circuits to your first solder joint. If you already have experience, there's plenty to explore independently.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            What should I bring?
+            <span class="icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Just yourself and your curiosity. All tools, components, and materials are provided. If you have a laptop or a project you've been working on, feel free to bring it — but it's not required.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            Is there a registration fee?
+            <span class="icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">No. The event is completely free to attend. All materials, food, and activities are covered. There are no hidden fees or paid add-ons.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            Where exactly is the venue?
+            <span class="icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">The exact venue address will be shared with registered attendees 1–2 weeks before the event. We're targeting a central Bengaluru location that's accessible by public transport.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            My child is under 18 — do they need parental consent?
+            <span class="icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes. During registration, we'll ask for a parent or guardian email address. We'll send a simple consent form that must be completed before the event. Parents are also welcome to stay or drop in throughout the day.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            What is Hack Club Blueprint?
+            <span class="icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Blueprint is Hack Club's global hardware meetup week — a coordinated series of free, in-person events for teens happening in cities across the world. Cosmic Circuits is Bengaluru's chapter of this initiative, run by local Hack Club leaders.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── REGISTER ───────────────────────────────────── -->
+<section id="register" style="padding-block: var(--section-gap);">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="num">06</span> Register
+    </div>
+    <div class="cta-block reveal reveal-delay-1">
+      <div>
+        <h2 class="cta-title">Join us on<br>April 14.</h2>
+        <p class="cta-sub" style="margin-top:.75rem;font-size:.9rem;">Spots are limited. Registration takes two minutes.</p>
+      </div>
+      <div class="cta-right">
+        <p class="cta-note">Free · Ages 13–18 · Bengaluru, India</p>
+        <a href="#register" class="btn-primary">
+          Register Now
+          <svg viewBox="0 0 12 12"><line x1="1" y1="6" x2="11" y2="6"/><polyline points="7 2 11 6 7 10"/></svg>
+        </a>
+        <p class="cta-note">Venue confirmed after registration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong style="font-family:var(--f-sans);color:var(--head);font-size:.8rem;">Cosmic Circuits</strong><br>
+        Hack Club Blueprint · Build Guilds 2026<br>
+        Bengaluru, India · April 14, 2026
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://hackclub.com" target="_blank" rel="noopener">Hack Club ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── THEME TOGGLE ────────────────────────────── */
+  let dark = false;
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    const moonPath = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+    const sunPath = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+    const svgContent = dark ? moonPath : sunPath;
+    document.querySelectorAll('.theme-btn svg').forEach(el => {
+      el.innerHTML = svgContent;
+    });
+  }
+
+  document.getElementById('themeBtn').addEventListener('click', () => { dark = !dark; applyTheme(); });
+  document.getElementById('themeBtnMobile').addEventListener('click', () => { dark = !dark; applyTheme(); });
+
+  /* ── NAV SCROLL ──────────────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* ── REVEAL ON SCROLL ────────────────────────── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  /* Trigger hero items immediately */
+  document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+
+  /* ── FAQ ACCORDION ───────────────────────────── */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    const ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', () => {
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = '0';
+      });
+      if (!open) {
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ── MOBILE NAV VISIBILITY ───────────────────── */
+  function setMobileNav() {
+    const isMobile = window.innerWidth <= 768;
+    document.getElementById('themeBtnMobile').style.display = isMobile ? 'flex' : 'none';
+    document.getElementById('navRegisterMobile').style.display = isMobile ? 'inline-flex' : 'none';
+  }
+  setMobileNav();
+  window.addEventListener('resize', setMobileNav);
+</script>
+</body>
+</html>
